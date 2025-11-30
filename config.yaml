@@ -1,0 +1,14 @@
+llm:
+  model_path: "./models/deepseek-coder-6.7b-instruct.Q5_K_M.gguf"
+  n_ctx: 8192  # Contexte window
+  n_gpu_layers: 35 # A ajuster selon ta VRAM (35 pour tout mettre sur GPU si possible)
+  temperature: 0.1 # Faible pour la rigueur technique
+
+agent:
+  workspace: "./outputs"
+  max_iterations: 10
+  auto_mode: false # True = pas de demande utilisateur
+
+tools:
+  ghidra_headless_path: "C:\\Program Files\\Ghidra\\support\\analyzeHeadless.bat"
+  ghidra_project_dir: "./outputs/temp_ghidra_proj"

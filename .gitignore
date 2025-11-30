@@ -1,0 +1,56 @@
+# ----------------------------------------------------------------------
+# FICHIERS PYTHON ET VIRTUAL ENV
+# ----------------------------------------------------------------------
+# Virtual Environment
+/venv/
+__pycache__/
+*.pyc
+*.pyd
+*.so
+.mypy_cache/
+.pytest_cache/
+.ipynb_checkpoints
+
+# Logs et Données Temporaires
+*.log
+
+# ----------------------------------------------------------------------
+# REAGENT SPECIFIQUE
+# ----------------------------------------------------------------------
+
+# Fichiers sensibles ou volumineux (NE PAS PUSHER)
+
+# 1. Modèles LLM locaux (très volumineux)
+/models/
+*.gguf
+*.bin
+
+# 2. Dossier de travail de l'agent (outputs)
+# Contient KB, rapports, binaires patchés, verrous et captures d'écran.
+/outputs/
+!/outputs/README.md # Exclure le dossier mais garder un éventuel README vide
+/outputs/knowledge.json [cite: 7]
+/outputs/*.png [cite: 204]
+/outputs/*.json # Sorties Ghidra (ghidra_result_*.json) [cite: 253]
+/outputs/*.exe
+/outputs/*.dll
+/outputs/temp_ghidra_proj/ # Projet Ghidra Headless [cite: 248]
+
+# ----------------------------------------------------------------------
+# OUTILS SPECIFIQUES
+# ----------------------------------------------------------------------
+
+# Cache Tesseract OCR (peut devenir volumineux)
+.tesseract_cache/
+
+# Fichiers de verrouillage Ghidra (verrous temporaires)
+*.lock [cite: 250]
+db.2.lock [cite: 251]
+
+# ----------------------------------------------------------------------
+# ENVIRONNEMENTS (VS CODE / IDE)
+# ----------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~

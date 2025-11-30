@@ -1,0 +1,27 @@
+# Core AI
+llama-cpp-python>=0.2.20  # Moteur d'inférence local
+pydantic>=2.0             # Structure de données stricte
+langchain-core            # Utile pour la gestion des messages
+rich                      # UI Terminal (Barres de chargement, couleurs)
+
+# Static Analysis
+pefile                    # Parsing PE basique
+lief                      # Parsing & Patching avancé
+capstone                  # Désassemblage
+yara-python               # Détection de Crypto
+
+# Dynamic Analysis
+frida-tools               # Instrumentation dynamique
+pywinauto                 # GUI Automation (Windows)
+psutil                    # Gestion processus
+
+# Utils
+pyyaml                    # Config
+requests                  # Téléchargements éventuels
+
+# OCR & Capture d'écran
+pyautogui
+opencv-python
+pytesseract
+pillow
+mss

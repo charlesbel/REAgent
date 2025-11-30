@@ -1,0 +1,69 @@
+# knowledge/signatures.yaml
+
+anti_debug:
+  - name: IsDebuggerPresent
+    library: kernel32.dll
+    description: "Basic flag check (PEB.BeingDebugged)."
+    severity: high
+  - name: CheckRemoteDebuggerPresent
+    library: kernel32.dll
+    description: "Checks if a debugger is attached to the process."
+    severity: high
+  - name: OutputDebugStringA
+    library: kernel32.dll
+    description: "Anti-analysis: throws error if no debugger catches the string."
+    severity: medium
+  - name: GetTickCount
+    library: kernel32.dll
+    description: "Timing check: used to detect delays caused by debuggers."
+    severity: low
+  - name: QueryPerformanceCounter
+    library: kernel32.dll
+    description: "High-precision timing check (Anti-Debug/Anti-VM)."
+    severity: medium
+
+crypto:
+  - name: CryptAcquireContextA
+    library: advapi32.dll
+    description: "Initialization of CryptoAPI container."
+    severity: info
+  - name: CryptDecrypt
+    library: advapi32.dll
+    description: "Decrypts data. Look for the key handle here."
+    severity: critical
+  - name: CryptHashData
+    library: advapi32.dll
+    description: "Hashing data (MD5/SHA). Often used for integrity checks."
+    severity: medium
+  - name: BCryptDecrypt
+    library: bcrypt.dll
+    description: "Next-Gen Crypto API decryption."
+    severity: critical
+
+network:
+  - name: InternetOpenA
+    library: wininet.dll
+    description: "Initializes WinINet. Malware uses this to phone home."
+    severity: high
+  - name: URLDownloadToFileA
+    library: urlmon.dll
+    description: "Dropper behavior: downloads file from URL to disk."
+    severity: critical
+  - name: socket
+    library: ws2_32.dll
+    description: "Low-level socket creation."
+    severity: medium
+
+injection:
+  - name: VirtualAllocEx
+    library: kernel32.dll
+    description: "Allocates memory in ANOTHER process (Process Injection)."
+    severity: critical
+  - name: CreateRemoteThread
+    library: kernel32.dll
+    description: "Starts a thread in another process. Classic injection technique."
+    severity: critical
+  - name: WriteProcessMemory
+    library: kernel32.dll
+    description: "Writes code/data to another process."
+    severity: critical
